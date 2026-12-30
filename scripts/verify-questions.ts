@@ -193,8 +193,8 @@ for (const s of allStrings) {
   assert.deepEqual(
     t6.filter((t) => t.type !== 'text').map((t) => [t.type, t.value]),
     [
-      ['ltr', '+50,000 ₪'],
-      ['ltr', '+50,000 ₪'],
+      ['ltr', '+50,000'],
+      ['ltr', '+50,000'],
     ]
   );
 }

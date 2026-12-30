@@ -13,7 +13,7 @@ const BINARY_OP = String.raw`(?:\s*[=×÷+−<>≠]\s*|\s+-\s+|(?<=[0-9A-Za-z)])
 const MATH_CORE = String.raw`${ATOM}(?:${BINARY_OP}${ATOM})+`;
 const MATH_PATTERN = String.raw`(?<![\u0590-\u05FF\-A-Za-z0-9])${MATH_CORE}(?:\s*₪)?`;
 
-const SIGNED_STANDALONE = String.raw`(?<![\u0590-\u05FF\-A-Za-z0-9])(?:\([+\-−]\d[\d,.]*%?\)|[+\-−]\d[\d,.]*%?(?:\s*₪)?|\(\d[\d,.]+\))`;
+const SIGNED_STANDALONE = String.raw`(?<![\u0590-\u05FF\-A-Za-z0-9])(?:\([+\-−]\d[\d,.]*%?\)|[+\-−]\d[\d,.]*%?|\(\d[\d,.]+\))`;
 const MIN_STANDALONE = String.raw`(?<![A-Za-z0-9_])min\(\s*\d[\d,.]*(?:\s*,\s*\d[\d,.]*)*\s*\)`;
 const NUMBER_VAR_COEFF = String.raw`(?<![\u0590-\u05FFA-Za-z0-9])\d[\d,.]*[A-Za-z](?![A-Za-z0-9])`;
 const ENGLISH_TERM = String.raw`(?<![A-Za-z0-9])(?:(?:IAS|IFRS)\s+\d+|US\s+GAAP|Pro-rata|[A-Za-z][A-Za-z0-9\-]*[A-Za-z0-9]|[A-Za-z]%|[XYST])(?![A-Za-z0-9])`;
