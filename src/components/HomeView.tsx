@@ -1,6 +1,7 @@
 import { ArrowLeft, Check, ClipboardCheck, RotateCcw } from 'lucide-react';
 import { getQuestionsByTopic, QUESTIONS, TOPICS } from '../data';
 import type { ProgressState, TopicId } from '../types/accounting';
+import { BidiText } from './BidiText';
 
 interface HomeViewProps {
   progress: ProgressState;
@@ -54,14 +55,17 @@ export function HomeView({
               <span className="num-ltr">{masteredCount}/{totalQuestions}</span>
             </span>
             <div className="stat-sub">
-              {totalQuestions > 0 ? Math.round((masteredCount / totalQuestions) * 100) : 0}% הושלמו נכון
+              <bdi dir="ltr" className="num-ltr">
+                {totalQuestions > 0 ? Math.round((masteredCount / totalQuestions) * 100) : 0}%
+              </bdi>{' '}
+              הושלמו נכון
             </div>
           </div>
 
           <div className="stat-item">
             <span className="stat-label">דיוק כללי</span>
             <span className="stat-value">
-              <span className="num-ltr">{accuracyPct !== null ? `${accuracyPct}%` : '—'}</span>
+              <bdi dir="ltr" className="num-ltr">{accuracyPct !== null ? `${accuracyPct}%` : '—'}</bdi>
             </span>
             <div className="stat-sub">
               {attemptedCount === 0
@@ -76,9 +80,16 @@ export function HomeView({
               <span className="num-ltr">{progress.mistakes.length}</span>
             </span>
             <div className="stat-sub">
-              {progress.examHistory.length > 0
-                ? `סימולציה אחרונה: ${progress.examHistory[0].scorePct}%`
-                : 'שאלות שטעית בהן מתווספות אוטומטית'}
+              {progress.examHistory.length > 0 ? (
+                <>
+                  סימולציה אחרונה:{' '}
+                  <bdi dir="ltr" className="num-ltr">
+                    {progress.examHistory[0].scorePct}%
+                  </bdi>
+                </>
+              ) : (
+                'שאלות שטעית בהן מתווספות אוטומטית'
+              )}
             </div>
           </div>
         </div>
@@ -105,10 +116,16 @@ export function HomeView({
 
                 <div className="topic-meta">
                   <div className="topic-title-line">
-                    <span className="topic-title">{topic.title}</span>
-                    <span className="topic-units">{topic.sourceUnits}</span>
+                    <span className="topic-title">
+                      <BidiText text={topic.title} />
+                    </span>
+                    <span className="topic-units">
+                      <BidiText text={topic.sourceUnits} />
+                    </span>
                   </div>
-                  <p className="topic-subtitle">{topic.subtitle}</p>
+                  <p className="topic-subtitle">
+                    <BidiText text={topic.subtitle} />
+                  </p>
                   <div className="progress-row">
                     <div
                       className="progress-track"

@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import type { NumericQuestion } from '../types/accounting';
+import { BidiText } from './BidiText';
 
 interface NumericInputProps {
   question: NumericQuestion;
@@ -19,11 +20,14 @@ export function NumericInput({
   const inputId = useId();
   const hintId = useId();
   const unitLabel = question.unit ?? '₪';
+  const hintText = `אפשר להזין פסיקים או סימן מינוס${
+    question.allowNegative ? ' (למשל -5,000 או (5,000))' : ''
+  }. היחידה: ${unitLabel}.`;
 
   return (
     <div className="numeric-field">
       <label htmlFor={inputId} className="numeric-label">
-        {question.inputLabel ?? 'התוצאה שלך'}
+        <BidiText text={question.inputLabel ?? 'התוצאה שלך'} />
       </label>
       <div className="numeric-input-group">
         <input
@@ -52,7 +56,7 @@ export function NumericInput({
         </span>
       </div>
       <span id={hintId} className="field-hint">
-        אפשר להזין פסיקים או סימן מינוס{question.allowNegative ? ' (למשל -5,000 או (5,000))' : ''}. היחידה: {unitLabel}.
+        <BidiText text={hintText} />
       </span>
     </div>
   );

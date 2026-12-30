@@ -12,6 +12,7 @@ import type {
 } from '../types/accounting';
 import { DIFFICULTY_LABELS, QUESTION_KIND_LABELS } from '../types/accounting';
 import { gradeQuestion, isAnswerReady } from '../utils/grading';
+import { BidiText } from './BidiText';
 import { ExplanationPanel } from './ExplanationPanel';
 import { QuestionCard } from './QuestionCard';
 
@@ -595,7 +596,9 @@ export function ExamSimView({ progress, onFinishExam, onToggleBookmark }: ExamSi
                   <span className={`badge diff-${q.difficulty}`}>{DIFFICULTY_LABELS[q.difficulty]}</span>
                   <span className="badge">{QUESTION_KIND_LABELS[q.kind]}</span>
                 </div>
-                <p style={{ margin: 0, fontWeight: 600 }}>{q.prompt}</p>
+                <p style={{ margin: 0, fontWeight: 600 }}>
+                  <BidiText text={q.prompt} />
+                </p>
                 <ExplanationPanel question={q} result={res} />
               </article>
             );

@@ -1,6 +1,7 @@
 import { AlertTriangle, CheckCircle2, XCircle } from 'lucide-react';
 import type { GradeResult, Question } from '../types/accounting';
 import { formatNumber } from '../utils/grading';
+import { BidiText } from './BidiText';
 import { JournalTable } from './JournalTable';
 
 interface ExplanationPanelProps {
@@ -30,7 +31,9 @@ export function ExplanationPanel({ question, result, clearedMistake = false }: E
               : 'לא מדויק — שווה לעבור על ההסבר.'}
           </span>
           {result.feedbackDetail && (
-            <span className="feedback-detail">{result.feedbackDetail}</span>
+            <span className="feedback-detail">
+              <BidiText text={result.feedbackDetail} />
+            </span>
           )}
         </div>
       </div>
@@ -39,7 +42,9 @@ export function ExplanationPanel({ question, result, clearedMistake = false }: E
         {question.kind === 'numeric' && !result.isCorrect && (
           <div>
             <strong>התוצאה הנכונה: </strong>
-            <span className="num-ltr">{formatNumber(question.correctValue)}</span>{' '}
+            <bdi dir="ltr" className="num-ltr">
+              {formatNumber(question.correctValue)}
+            </bdi>{' '}
             <span>{question.unit ?? '₪'}</span>
           </div>
         )}
@@ -59,7 +64,9 @@ export function ExplanationPanel({ question, result, clearedMistake = false }: E
           <h3>פתרון שלב-אחר-שלב</h3>
           <ol className="steps-list">
             {question.explanationSteps.map((step, idx) => (
-              <li key={idx}>{step}</li>
+              <li key={idx}>
+                <BidiText text={step} />
+              </li>
             ))}
           </ol>
         </div>
@@ -73,7 +80,7 @@ export function ExplanationPanel({ question, result, clearedMistake = false }: E
             />
             מוקש / טיפ למבחן:{' '}
           </strong>
-          {question.examTrapTip}
+          <BidiText text={question.examTrapTip} />
         </div>
       </div>
     </div>

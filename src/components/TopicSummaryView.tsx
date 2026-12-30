@@ -1,5 +1,6 @@
 import { AlertTriangle, ArrowLeft } from 'lucide-react';
 import type { Topic } from '../types/accounting';
+import { BidiText } from './BidiText';
 import { JournalTable } from './JournalTable';
 
 interface TopicSummaryViewProps {
@@ -14,14 +15,18 @@ export function TopicSummaryView({ topic, onStartPractice }: TopicSummaryViewPro
     <div className="summary-panel">
       <section className="summary-card">
         <h2>מבט על</h2>
-        <p className="summary-overview">{summary.overview}</p>
+        <p className="summary-overview">
+          <BidiText text={summary.overview} />
+        </p>
       </section>
 
       <section className="summary-card">
         <h2>עקרונות מרכזיים</h2>
         <ul className="bullet-list">
           {summary.principles.map((item, idx) => (
-            <li key={idx}>{item}</li>
+            <li key={idx}>
+              <BidiText text={item} />
+            </li>
           ))}
         </ul>
       </section>
@@ -31,9 +36,17 @@ export function TopicSummaryView({ topic, onStartPractice }: TopicSummaryViewPro
         <div className="formula-list">
           {summary.formulas.map((f, idx) => (
             <div key={idx} className="formula-box">
-              <span className="formula-label">{f.label}</span>
-              <div className="formula-expr">{f.expression}</div>
-              {f.note && <span className="formula-note">{f.note}</span>}
+              <span className="formula-label">
+                <BidiText text={f.label} />
+              </span>
+              <div className="formula-expr">
+                <BidiText text={f.expression} />
+              </div>
+              {f.note && (
+                <span className="formula-note">
+                  <BidiText text={f.note} />
+                </span>
+              )}
             </div>
           ))}
         </div>
@@ -44,26 +57,40 @@ export function TopicSummaryView({ topic, onStartPractice }: TopicSummaryViewPro
         <div className="key-entries-grid">
           {summary.keyEntries.map((entry, idx) => (
             <div key={idx} className="key-entry-card">
-              <div className="key-entry-title">{entry.title}</div>
+              <div className="key-entry-title">
+                <BidiText text={entry.title} />
+              </div>
               <JournalTable
                 lines={entry.lines}
                 caption={`פקודת יומן: ${entry.title}`}
               />
-              {entry.note && <p className="key-entry-note">{entry.note}</p>}
+              {entry.note && (
+                <p className="key-entry-note">
+                  <BidiText text={entry.note} />
+                </p>
+              )}
             </div>
           ))}
         </div>
       </section>
 
       <section className="worked-example">
-        <h3>דוגמה קצרה פתורה: {summary.workedExample.title}</h3>
-        <p>{summary.workedExample.scenario}</p>
+        <h3>
+          דוגמה קצרה פתורה: <BidiText text={summary.workedExample.title} />
+        </h3>
+        <p>
+          <BidiText text={summary.workedExample.scenario} />
+        </p>
         <ol className="steps-list">
           {summary.workedExample.steps.map((step, idx) => (
-            <li key={idx}>{step}</li>
+            <li key={idx}>
+              <BidiText text={step} />
+            </li>
           ))}
         </ol>
-        <div className="worked-answer">תוצאה: {summary.workedExample.answer}</div>
+        <div className="worked-answer">
+          תוצאה: <BidiText text={summary.workedExample.answer} />
+        </div>
       </section>
 
       <section className="traps-box">
@@ -73,7 +100,9 @@ export function TopicSummaryView({ topic, onStartPractice }: TopicSummaryViewPro
         </h3>
         <ul className="bullet-list">
           {summary.examTraps.map((trap, idx) => (
-            <li key={idx}>{trap}</li>
+            <li key={idx}>
+              <BidiText text={trap} />
+            </li>
           ))}
         </ul>
       </section>

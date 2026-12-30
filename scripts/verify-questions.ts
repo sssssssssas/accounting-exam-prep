@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { QUESTIONS, TOPICS } from '../src/data/index.ts';
 import type { JournalLine } from '../src/types/accounting.ts';
 import { gradeQuestion, parseNumericInput, sumJournalSide } from '../src/utils/grading.ts';
+import { tokenizeBidi } from '../src/utils/bidi.ts';
 
 function assertBalanced(lines: JournalLine[], label: string): void {
   assert.ok(lines.length >= 2, `${label}: expected at least 2 lines`);
@@ -112,8 +113,94 @@ const unbalRes = gradeQuestion(sampleJournal, { kind: 'journal', rows: unbalance
 assert.equal(unbalRes.isCorrect, false);
 assert.ok(unbalRes.feedbackDetail?.includes('אינה מאוזנת'));
 
+// 4. Validate BiDi cleanliness & exact tokenizer round-trip across ALL strings
+function collectStrings(value: unknown, out: string[] = []): string[] {
+  if (typeof value === 'string') {
+    out.push(value);
+  } else if (Array.isArray(value)) {
+    for (const item of value) collectStrings(item, out);
+  } else if (value && typeof value === 'object') {
+    for (const v of Object.values(value)) collectStrings(v, out);
+  }
+  return out;
+}
+
+const allStrings = [...collectStrings(TOPICS), ...collectStrings(QUESTIONS)];
+for (const s of allStrings) {
+  assert.ok(!s.includes('->'), `Found ASCII arrow "->" in: ${s}`);
+  assert.ok(!s.includes('→'), `Found backwards arrow "→" in: ${s}`);
+  assert.ok(!/\([0-9,.]+[−-]\)/.test(s), `Found malformed trailing minus in: ${s}`);
+  assert.ok(!s.includes('min(עלות'), `Found mixed Hebrew inside min() in: ${s}`);
+  assert.ok(!/\bTB\b/.test(s), `Found undefined shorthand TB in: ${s}`);
+  assert.ok(!/\b\d+k\b/i.test(s), `Found shorthand k-number in: ${s}`);
+
+  const roundTrip = tokenizeBidi(s)
+    .map((t) => t.value)
+    .join('');
+  assert.equal(roundTrip, s, `tokenizeBidi round-trip mismatch for: ${s}`);
+}
+
+// 5. Unit tests for tokenizeBidi
+{
+  const t1 = tokenizeBidi('(-15,000) + 45,000 = 30,000 ₪');
+  assert.deepEqual(
+    t1.map((t) => [t.type, t.value]),
+    [['math', '(-15,000) + 45,000 = 30,000 ₪']]
+  );
+
+  const t2 = tokenizeBidi('0.25Y + 0.06Y = 0.31Y = 155,000 ← Y = 155,000 ÷ 0.31 = 500,000 ₪.');
+  assert.deepEqual(
+    t2.map((t) => [t.type, t.value]),
+    [
+      ['math', '0.25Y + 0.06Y = 0.31Y = 155,000'],
+      ['text', ' ← '],
+      ['math', 'Y = 155,000 ÷ 0.31 = 500,000 ₪'],
+      ['text', '.'],
+    ]
+  );
+
+  const t3 = tokenizeBidi('260 × min(10, 8) = 2,080 ₪');
+  assert.deepEqual(
+    t3.map((t) => [t.type, t.value]),
+    [['math', '260 × min(10, 8) = 2,080 ₪']]
+  );
+
+  const t4 = tokenizeBidi('n(n+1)/2');
+  assert.deepEqual(
+    t4.map((t) => [t.type, t.value]),
+    [['math', 'n(n+1)/2']]
+  );
+
+  for (const prefixCase of ['ב-01.07.2025', 'ב-20%', 'ל-5 חודשים']) {
+    const tp = tokenizeBidi(prefixCase);
+    assert.ok(
+      tp.every((t) => t.type === 'text'),
+      `Expected no LTR/math false positive for "${prefixCase}", got ${JSON.stringify(tp)}`
+    );
+  }
+
+  const t5 = tokenizeBidi('יום ה-EX לפי IAS 2 ו-NRV של 32,000 ₪');
+  assert.deepEqual(
+    t5.filter((t) => t.type !== 'text').map((t) => [t.type, t.value]),
+    [
+      ['ltr', 'EX'],
+      ['ltr', 'IAS 2'],
+      ['ltr', 'NRV'],
+    ]
+  );
+
+  const t6 = tokenizeBidi('הון מניות +50,000 ₪ | פרמיה +50,000 ₪');
+  assert.deepEqual(
+    t6.filter((t) => t.type !== 'text').map((t) => [t.type, t.value]),
+    [
+      ['ltr', '+50,000 ₪'],
+      ['ltr', '+50,000 ₪'],
+    ]
+  );
+}
+
 const totalExamCount = QUESTIONS.filter((q) => q.difficulty === 'exam').length;
-console.log(`VERIFIED OK: ${TOPICS.length} topics, ${QUESTIONS.length} questions (${totalExamCount} exam-level), all journals balanced, grading tests passed.`);
+console.log(`VERIFIED OK: ${TOPICS.length} topics, ${QUESTIONS.length} questions (${totalExamCount} exam-level), all journals balanced, ${allStrings.length} strings BiDi-checked, grading & BiDi tests passed.`);
 for (const topic of TOPICS) {
   const qs = QUESTIONS.filter((q) => q.topicId === topic.id);
   const byKind = {

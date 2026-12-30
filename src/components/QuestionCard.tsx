@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { GradeResult, Question, UserAnswer } from '../types/accounting';
 import { DIFFICULTY_LABELS, QUESTION_KIND_LABELS } from '../types/accounting';
 import { createInitialJournalRows, isAnswerReady } from '../utils/grading';
+import { BidiText } from './BidiText';
 import { ExplanationPanel } from './ExplanationPanel';
 import { JournalEntryBuilder } from './JournalEntryBuilder';
 import { McqInput } from './McqInput';
@@ -82,7 +83,9 @@ export function QuestionCard({
             {DIFFICULTY_LABELS[question.difficulty]}
           </span>
           <span className="badge">{QUESTION_KIND_LABELS[question.kind]}</span>
-          <span className="topic-source-tag">{question.sourceTag}</span>
+          <span className="topic-source-tag">
+            <BidiText text={question.sourceTag} />
+          </span>
         </div>
 
         <button
@@ -96,12 +99,14 @@ export function QuestionCard({
         </button>
       </div>
 
-      <p className="q-prompt">{question.prompt}</p>
+      <p className="q-prompt">
+        <BidiText text={question.prompt} />
+      </p>
 
       {question.hint && !examMode && showHint && (
         <div className="q-hint">
           <strong>רמז: </strong>
-          {question.hint}
+          <BidiText text={question.hint} />
         </div>
       )}
 

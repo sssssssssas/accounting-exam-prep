@@ -1,4 +1,5 @@
 import type { McqQuestion } from '../types/accounting';
+import { BidiText } from './BidiText';
 
 const HEBREW_LETTERS = ['א׳', 'ב׳', 'ג׳', 'ד׳'] as const;
 
@@ -43,7 +44,9 @@ export function McqInput({
             <span className="mcq-letter" aria-hidden="true">
               {HEBREW_LETTERS[idx]}
             </span>
-            <span>{option}</span>
+            <span>
+              <BidiText text={option} />
+            </span>
           </button>
         );
       })}

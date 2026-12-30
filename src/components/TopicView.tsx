@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { getQuestionsByTopic, getTopicById } from '../data';
 import type { ProgressState, TopicId } from '../types/accounting';
+import { BidiText } from './BidiText';
 import { TopicPracticeView } from './TopicPracticeView';
 import { TopicSummaryView } from './TopicSummaryView';
 
@@ -67,10 +68,14 @@ export function TopicView({
 
       <div className="topic-header">
         <h1>
-          {topic.order}. {topic.title}
+          {topic.order}. <BidiText text={topic.title} />
         </h1>
-        <p className="topic-header-sub">{topic.subtitle}</p>
-        <span className="topic-source-tag">{topic.sourceUnits}</span>
+        <p className="topic-header-sub">
+          <BidiText text={topic.subtitle} />
+        </p>
+        <span className="topic-source-tag">
+          <BidiText text={topic.sourceUnits} />
+        </span>
       </div>
 
       <div

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { BidiText } from './components/BidiText';
 import { ExamSimView } from './components/ExamSimView';
 import { Header, type ActiveRoute } from './components/Header';
 import { HomeView } from './components/HomeView';
@@ -114,7 +115,9 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="footer-inner">
-          <span>ההתקדמות נשמרת אוטומטית בדפדפן זה (localStorage).</span>
+          <span>
+            <BidiText text="ההתקדמות נשמרת אוטומטית בדפדפן זה (localStorage)." />
+          </span>
           <button
             type="button"
             className="btn btn-ghost btn-sm"

@@ -2,6 +2,7 @@ import { useId } from 'react';
 import type { JournalLine } from '../types/accounting';
 import { SIDE_LABELS } from '../types/accounting';
 import { formatNumber, sumJournalSide } from '../utils/grading';
+import { BidiText } from './BidiText';
 
 interface JournalTableProps {
   lines: JournalLine[];
@@ -43,7 +44,9 @@ export function JournalTable({ lines, caption, showTotals = false }: JournalTabl
               <td>
                 <span className={`side-pill ${line.side}`}>{SIDE_LABELS[line.side]}</span>
               </td>
-              <td>{line.account}</td>
+              <td>
+                <BidiText text={line.account} />
+              </td>
               <td className="col-amount">
                 {line.side === 'debit' ? <span className="num-ltr">{formatNumber(line.amount)}</span> : ''}
               </td>

@@ -2,6 +2,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { useId } from 'react';
 import type { JournalDraftRow, JournalQuestion, JournalSide } from '../types/accounting';
 import { formatNumber, parseNumericInput } from '../utils/grading';
+import { BidiText } from './BidiText';
 
 interface JournalEntryBuilderProps {
   question: JournalQuestion;
@@ -151,7 +152,10 @@ export function JournalEntryBuilder({
             disabled={disabled}
             onClick={() => quickFillAccount(account)}
           >
-            + {account}
+            <Plus size={12} aria-hidden="true" />
+            <span>
+              <BidiText text={account} />
+            </span>
           </button>
         ))}
       </div>
@@ -191,9 +195,13 @@ export function JournalEntryBuilder({
           </span>
           {anyAmount && (
             <span>
-              {isBalanced
-                ? 'מאוזן ✓'
-                : `פער: ${formatNumber(diff)}`}
+              {isBalanced ? (
+                'מאוזן ✓'
+              ) : (
+                <>
+                  פער: <strong className="num-ltr">{formatNumber(diff)}</strong>
+                </>
+              )}
             </span>
           )}
         </div>

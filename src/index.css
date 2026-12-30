@@ -113,6 +113,25 @@ button:disabled {
   display: inline-block;
 }
 
+.bidi-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+.bidi-math {
+  display: inline;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  background: rgba(20, 82, 99, 0.06);
+  padding: 0.03em 0.3em;
+  border-radius: 4px;
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -1216,6 +1235,9 @@ button:disabled {
 }
 
 .account-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   font-size: 0.78rem;
   padding: 0.22rem 0.6rem;
   border-radius: 999px;
