@@ -777,6 +777,7 @@ button:disabled {
   color: var(--text-secondary);
   font-weight: 700;
   font-size: 0.8rem;
+  white-space: nowrap;
 }
 
 .journal-table tbody tr:last-child td {
@@ -1150,6 +1151,11 @@ button:disabled {
   direction: ltr;
   text-align: end;
   font-variant-numeric: tabular-nums;
+}
+
+.journal-amount-input:placeholder-shown {
+  direction: rtl;
+  text-align: start;
 }
 
 .journal-side-select {
@@ -1534,25 +1540,60 @@ dialog.confirm-dialog::backdrop {
 
   .primary-nav {
     inline-size: 100%;
-    overflow-x: auto;
-    padding-block-end: 0.15rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.3rem;
   }
 
   .nav-btn {
-    flex: 1 0 auto;
+    position: relative;
+    flex-direction: column;
     justify-content: center;
-    font-size: 0.86rem;
-    padding-inline: 0.65rem;
+    text-align: center;
+    font-size: 0.78rem;
+    line-height: 1.2;
+    gap: 0.2rem;
+    padding: 0.45rem 0.25rem;
+    min-block-size: 52px;
+  }
+
+  .nav-btn > span:first-of-type {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-badge {
+    position: absolute;
+    inset-block-start: 4px;
+    inset-inline-end: 6px;
+    min-inline-size: 1.2rem;
+    block-size: 1.2rem;
+    font-size: 0.68rem;
   }
 }
 
 @media (max-width: 480px) {
   .journal-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    padding: 0.65rem;
+    background: var(--bg-page);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
   }
 
+  .journal-row .journal-side-select {
+    grid-column: 1 / 2;
+  }
+
+  .journal-row .remove-row-btn {
+    grid-column: 2 / 3;
+    justify-self: end;
+  }
+
+  .journal-row select:not(.journal-side-select),
   .journal-row .journal-amount-input {
-    grid-column: auto;
+    grid-column: 1 / -1;
   }
 }
 
