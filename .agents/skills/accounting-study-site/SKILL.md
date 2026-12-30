@@ -16,7 +16,7 @@ Hebrew RTL React + Vite + TypeScript study app (Vanilla CSS, deployed via GitHub
 - `src/types/accounting.ts` — domain types (`TopicId`, `Topic`, `TopicSummary`, `Question`, `JournalLine`, `UserAnswer`)
 - `src/utils/grading.ts` — RTL-safe numeric parser (`parseNumericInput`) and order-insensitive journal/MCQ/numeric grader
 - `src/utils/storage.ts` — `localStorage` persistence (`accounting_exam_prep_v1`)
-- `src/data/topics/01-recording.ts` .. `07-worksheet-statements.ts` — topic summaries and short exam-prep questions (11 per topic, 77 total)
+- `src/data/topics/01-recording.ts` .. `07-worksheet-statements.ts` — topic summaries and short exam-prep questions (15 per topic, 105 total incl. 49 exam-level)
 - `src/data/index.ts` — aggregated topics, questions, and helpers
 - `src/styles/tokens.css` & `src/index.css` — warm academic ledger light theme, logical RTL CSS properties
 - `src/components/` — modular views (`HomeView`, `TopicView`, `ExamSimView`, `MistakesView`) and input widgets (`McqInput`, `NumericInput`, `JournalEntryBuilder`, `ExplanationPanel`)

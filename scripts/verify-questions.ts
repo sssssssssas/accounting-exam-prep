@@ -72,8 +72,10 @@ for (const q of QUESTIONS) {
 
 for (const topic of TOPICS) {
   const count = countsByTopic.get(topic.id) ?? 0;
-  assert.ok(count >= 10 && count <= 14, `${topic.id}: expected 10-14 questions, got ${count}`);
+  assert.ok(count >= 15 && count <= 30, `${topic.id}: expected 15-30 questions, got ${count}`);
   const topicQs = QUESTIONS.filter((q) => q.topicId === topic.id);
+  const examCount = topicQs.filter((q) => q.difficulty === 'exam').length;
+  assert.ok(examCount >= 7, `${topic.id}: expected >= 7 exam-level questions, got ${examCount}`);
   for (const kind of ['mcq', 'numeric', 'journal'] as const) {
     assert.ok(
       topicQs.some((q) => q.kind === kind),
@@ -110,7 +112,8 @@ const unbalRes = gradeQuestion(sampleJournal, { kind: 'journal', rows: unbalance
 assert.equal(unbalRes.isCorrect, false);
 assert.ok(unbalRes.feedbackDetail?.includes('אינה מאוזנת'));
 
-console.log(`VERIFIED OK: ${TOPICS.length} topics, ${QUESTIONS.length} questions, all journals balanced, grading tests passed.`);
+const totalExamCount = QUESTIONS.filter((q) => q.difficulty === 'exam').length;
+console.log(`VERIFIED OK: ${TOPICS.length} topics, ${QUESTIONS.length} questions (${totalExamCount} exam-level), all journals balanced, grading tests passed.`);
 for (const topic of TOPICS) {
   const qs = QUESTIONS.filter((q) => q.topicId === topic.id);
   const byKind = {
@@ -118,5 +121,6 @@ for (const topic of TOPICS) {
     numeric: qs.filter((q) => q.kind === 'numeric').length,
     journal: qs.filter((q) => q.kind === 'journal').length,
   };
-  console.log(`  - ${topic.id} (${qs.length}): mcq=${byKind.mcq}, numeric=${byKind.numeric}, journal=${byKind.journal}`);
+  const exam = qs.filter((q) => q.difficulty === 'exam').length;
+  console.log(`  - ${topic.id} (${qs.length}): mcq=${byKind.mcq}, numeric=${byKind.numeric}, journal=${byKind.journal}, exam=${exam}`);
 }
