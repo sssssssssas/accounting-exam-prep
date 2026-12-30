@@ -1582,18 +1582,20 @@ dialog.confirm-dialog::backdrop {
     border-radius: var(--radius-sm);
   }
 
-  .journal-row .journal-side-select {
+  .journal-row .journal-side-select,
+  .journal-row select:not(.journal-side-select) {
+    grid-column: 1 / -1;
+  }
+
+  .journal-row .journal-amount-input {
     grid-column: 1 / 2;
   }
 
   .journal-row .remove-row-btn {
     grid-column: 2 / 3;
     justify-self: end;
-  }
-
-  .journal-row select:not(.journal-side-select),
-  .journal-row .journal-amount-input {
-    grid-column: 1 / -1;
+    min-block-size: 44px;
+    min-inline-size: 44px;
   }
 }
 
